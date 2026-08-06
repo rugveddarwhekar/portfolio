@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Logs Confirm, They Don't Explain — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why an accurate log can still send you to the wrong team. Part 2 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 02</div>
+    <h1 class="post-title">Logs Confirm, They Don't Explain</h1>
+    <p class="post-sub">The difference between a log that's true and a log that's complete</p>
+  </div>
+
+  <div class="post-body">
+    <p>There's a distinction that sounds obvious once you say it out loud and yet quietly costs teams real time every week. A log being accurate is not the same as a log being complete. A crash log can be telling the truth about the exact moment something broke and still leave out the entire chain of events that led there. Treating the two as equivalent, truth and completeness, is where a surprising amount of triage time disappears.</p>
+
+    <h3>A crash that was real, and a routing that was still wrong</h3>
+    <p>Once, a crash pointed cleanly at one component. Every log agreed. The pattern matched something I'd seen before, so I traced it and sent it to the team that owned that code path.</p>
+    <p>It came back. The trigger they'd need to fix their side wasn't the one I'd reported. The log hadn't lied. It had shown the crash accurately every single time it happened. What it couldn't show was the sequence of events that produced that crash, because a crash log by design captures the moment of failure, not the story leading up to it.</p>
+    <p>Reproducing the issue myself, watching a live device instead of reading a static file, made the actual trigger obvious within a few attempts. A different condition entirely, one that happened to produce the exact same crash signature the log had captured. The signature was true. It just wasn't the cause.</p>
+
+    <h3>Why this isn't a rare edge case</h3>
+    <p>This pattern isn't a fluke of one weird bug. It's a structural property of what logs are for. A log is optimized to record what happened at a specific point in time, not to encode causality. Reading a causal story out of a log that only records symptoms is an inference, and inferences can be wrong even when every individual data point in them is accurate.</p>
+    <p>David Agans makes a version of this point in his writing on systematic debugging, arguing that you can't reliably fix what you can't reliably trigger yourself. A log tells you where a failure became visible. It takes reproduction to find out why.</p>
+
+    <h3>The real cost of trusting a symptom as a cause</h3>
+    <p>The expense here isn't just the wasted minutes of the initial misdiagnosis. It's the downstream cost. The bug sat in a queue that didn't own it before anyone realized it had been misrouted. It came back. The entire triage process happened a second time, this time with better information that reproduction should have surfaced the first time around.</p>
+    <p>What looked like a fast resolution turned into a slower one, just distributed across more people and more calendar time. A slower, correct first pass is cheaper than a fast, wrong one that has to be redone.</p>
+
+    <h3>The actual skill in reproduction</h3>
+    <p>Reproducing an issue isn't difficult conceptually. What's genuinely hard is judgment, knowing which parts of the reporter's environment actually matter and which ones you can safely approximate. Get that judgment wrong in one direction and you waste time chasing an exact environmental match that was never load-bearing. Get it wrong in the other direction and you miss the one condition that actually was.</p>
+    <p>This is the same discipline the Confidence Gate is built on, just applied at the point of verification instead of the point of initial assessment. I don't fully trust a log until I've reproduced what it claims to describe. The log's accuracy was never the question. Its completeness always was.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="01-the-confidence-gate.html" class="post-nav-link"><span class="dir">Previous</span>← The Confidence Gate</a>
+    <a href="03-the-hypothesis-comes-before-the-log.html" class="post-nav-link"><span class="dir">Next</span>The Hypothesis Comes Before the Log →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

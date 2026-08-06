@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The Confidence Gate — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why I ask one question before I touch a single log line. Part 1 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 01</div>
+    <h1 class="post-title">The Confidence Gate</h1>
+    <p class="post-sub">Why I ask one question before I touch a single log line</p>
+  </div>
+
+  <div class="post-body">
+    <p>Most triage advice focuses on speed. Read the logs faster. Recognize patterns faster. Route the ticket faster. Almost none of it asks the question that actually determines whether any of that speed is pointed in the right direction: do you actually understand what you're looking at, or are you filling gaps with assumptions and calling it understanding.</p>
+    <p>That question is the filter I run every bug through before I do anything else. I call it the Confidence Gate, and it has exactly one job. It stops me from acting on a theory before I've earned the right to trust it.</p>
+
+    <h3>The instinct everyone has</h3>
+    <p>A critical bug lands, and the pull is immediate. Open the logs. Search for the error string. Match it against something you've seen before. It feels like progress because you're doing something visibly technical within the first sixty seconds.</p>
+    <p>The problem is that this instinct treats speed of action as a proxy for quality of understanding. It isn't one. A fast wrong theory costs more time than a slower correct one, because a wrong theory doesn't just fail, it actively misdirects everyone downstream who trusts it.</p>
+
+    <h3>What the Gate actually checks</h3>
+    <p>Before I read a log line, I ask myself whether I actually know what's happening, or whether I'm filling in the gaps with something that feels plausible. If the bug report is missing information, I go find it. If I'm not confident the report matches what's actually happening on the device, I don't trust it yet.</p>
+    <p>In practice, this means pulling up the physical device and reproducing the issue myself, sometimes two or three times, before I read anything the reporter or an earlier log capture already told me. It sounds like an extra step. It's actually the step that prevents every other step from being wasted.</p>
+
+    <h3>Why this is slower and faster at the same time</h3>
+    <p>The honest tradeoff is that the Confidence Gate costs time up front. Reproducing an issue takes longer than skimming a log for something that looks like the answer.</p>
+    <p>What it buys back is much larger. A theory built on direct observation doesn't collapse three steps later when a detail doesn't line up. It doesn't get routed to the wrong team based on a symptom that looked like a cause. It doesn't have to be redone once someone downstream points out what the first pass missed.</p>
+
+    <h3>Calm is a byproduct, not a personality trait</h3>
+    <p>People sometimes describe composure under pressure as if it's a fixed trait some engineers have and others don't. I think that's backwards. Composure is what happens when you trust a process more than your first instinct. The calm isn't the cause of good triage. It's the result of it.</p>
+
+    <h3>Where this goes next</h3>
+    <p>The Confidence Gate is the entry point to everything else in this series. Reproduction is where it gets tested rather than just claimed. Hypothesis forming is what it looks like once you've earned enough understanding to know exactly what to check. Root cause thinking, severity and priority, and following up after handoff are all the same discipline, applied to a different question at a different stage of the same bug's life.</p>
+    <p>None of it works if the first question gets skipped.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="../index.html#writing" class="back-link">← Back to all posts</a>
+    <a href="02-logs-confirm-they-dont-explain.html" class="post-nav-link"><span class="dir">Next</span>Logs Confirm, They Don't Explain →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

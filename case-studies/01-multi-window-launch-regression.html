@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The One-Second Black Screen — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A flagship investigation into a multi-window launch regression on Pixel devices, traced through a hidden three-activity trampoline." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#escalations">All Escalations</a></li>
+      <li><a href="../index.html#field-notes">Field Notes</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">★ Flagship investigation · Multi-window launch regression</div>
+    <h1 class="post-title">The one-second black screen: a three-activity trampoline hiding in the launch path</h1>
+    <p class="post-sub">Details below are generalized to protect confidential information. Structure and outcomes reflect a real investigation.</p>
+  </div>
+
+  <div class="post-body">
+    <h3>Situation</h3>
+    <p>A brief blank or black window flashed on screen for about a second when users launched a first-party application on Pixel devices, before the main UI became visible.</p>
+
+    <h3>Investigation</h3>
+    <p>Established reproducibility first, since that shapes whether you're chasing a hardware quirk or a platform-level bug. It reproduced 100% of the time on the reported configuration, and I verified it on prototype devices running early developer builds, then tracked it across successive OS releases to rule out a single-build issue.</p>
+    <p>Form factor testing was the most useful signal: standard phones did not show it, but foldables and tablets reproduced it consistently, pointing to a window management or task boundary problem specific to multi-window environments. I combined screen recordings of the launch transition with ActivityManager and WindowManager transaction logs, mapping the lifecycle of the three activities involved and comparing timestamps across them.</p>
+
+    <h3>Root cause</h3>
+    <p>A multi-stage trampoline in the app's launch flow. Tapping the icon started a lightweight, translucent entry activity, which immediately routed the intent to an intermediate gateway activity owned by a separate host package. WindowManager drew a window for that gateway activity and prepared its transition before the final main activity even existed, and since the gateway had no content of its own, it briefly rendered as an empty container before launching the real main activity and finishing itself.</p>
+
+    <h3>Engineering collaboration</h3>
+    <p>The fix swapped the standard drawing gateway activity for a non-drawing version. Enabling a specific property on the intermediate activity told WindowManager not to render a physical container for it at all, letting the preceding screen stay visible until the main interface was fully rendered. I updated the entry point activity to route directly to this non-drawing handler, removing the transient black screen.</p>
+
+    <h3>Validation</h3>
+    <p>Sideloaded the fix onto test devices and confirmed through system logs that the gateway activity's window was bypassed during the transition draw, then ran a broader bug bash to confirm other deep-linking workflows still worked and the host app and launcher could be updated independently.</p>
+
+    <h3>Communication</h3>
+    <p>Shipped through a phased rollout: early access, dogfood, then a gradual public release at 1%, 20%, and 100%, so telemetry could confirm stability before it became permanent.</p>
+
+    <h3>Lesson learned</h3>
+    <p>Reproducibility and form-factor segmentation are often the fastest way to tell a device-specific rendering bug apart from a genuine platform issue, and a fix that only hides a symptom is worth far less than one that removes the extra window from existing at all.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="../index.html#escalations" class="back-link">← Back to all escalations</a>
+    <a href="02-thermal-battery-regression.html" class="post-nav-link"><span class="dir">Next</span>Thermal/Battery Regression →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SDK Migration Blocker Resolved for External Developers — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A silent SDK migration gap blocking external developers across three languages, closed with canonical tooling and documentation." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#escalations">All Escalations</a></li>
+      <li><a href="../index.html#field-notes">Field Notes</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">SDK migration · Developer-facing</div>
+    <h1 class="post-title">SDK migration blocker resolved for external developers</h1>
+    <p class="post-sub">Details below are generalized to protect confidential information. Structure and outcomes reflect a real investigation.</p>
+  </div>
+
+  <div class="post-body">
+    <h3>Situation</h3>
+    <p>Multiple external developers across Python, Java, and Go integrations were blocked migrating to an updated SDK/model version.</p>
+
+    <h3>Investigation</h3>
+    <p>Audited failure reports across the three languages to separate a shared root cause from language-specific noise.</p>
+
+    <h3>Root cause</h3>
+    <p>An undocumented migration step for the new model version, silently breaking existing integrations.</p>
+
+    <h3>Engineering collaboration</h3>
+    <p>Authored canonical migration tooling and documentation, closing a gap engineering didn't have bandwidth to prioritize.</p>
+
+    <h3>Validation</h3>
+    <p>Validated the fix with a sample of previously blocked developers before publishing broadly.</p>
+
+    <h3>Communication</h3>
+    <p>Published guidance proactively so future developers wouldn't hit the same wall.</p>
+
+    <h3>Lesson learned</h3>
+    <p>A support-authored migration script scaled a fix that engineering did not have time to own end to end.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="03-face-auth-repro.html" class="post-nav-link"><span class="dir">Previous</span>← Face-Auth Repro</a>
+    <a href="../index.html#escalations" class="back-link">Back to all escalations →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

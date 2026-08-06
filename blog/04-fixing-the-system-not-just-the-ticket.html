@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Fixing the System, Not Just the Ticket — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why root cause is a systems question, not a blame question. Part 4 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 04</div>
+    <h1 class="post-title">Fixing the System, Not Just the Ticket</h1>
+    <p class="post-sub">Why root cause is a systems question, not a blame question</p>
+  </div>
+
+  <div class="post-body">
+    <p>Two questions sound almost identical when you say them quickly. Who caused this. And what allowed this to happen. In practice they lead to entirely different outcomes, because one of them ends the moment you attach a name to a bug, and the other keeps going until you've actually found the thing worth changing.</p>
+
+    <h3>Why the first question feels satisfying</h3>
+    <p>Attaching a name or a team to a bug gives triage a sense of resolution. The ticket feels closed. Something has been decided. The problem is that a name isn't a fix. It's a place to stop looking, and stopping there means the actual condition that produced the failure often keeps living exactly where it always was.</p>
+
+    <h3>A symptom that pointed the wrong way</h3>
+    <p>Once, a crash pointed cleanly at a single component. Every log agreed on it. Deeper inspection showed that component had actually done exactly what it was supposed to do given the input it received. The real problem started upstream, something fed it data it should never have gotten in the first place.</p>
+    <p>If the investigation had stopped at the first question, the fix would have landed on a team that had done nothing wrong, and the actual condition, the thing generating bad input upstream, would have kept generating it. Fixing the component that crashed would have addressed the symptom while leaving the cause fully intact.</p>
+
+    <h3>Why recurrence is the real cost</h3>
+    <p>A fix applied at the surface can absolutely come back. The same underlying condition resurfaces later wearing a different symptom, sometimes months afterward, disguised well enough that nobody connects it to the original incident. This is the actual argument for systems thinking over blame thinking. It isn't a matter of being kinder to people involved, although it usually is kinder. It's a matter of whether the fix actually holds.</p>
+    <p>This idea has real institutional weight behind it. The discipline of blameless postmortems, which originated from site reliability engineering practices and was popularized by organizations including Google and Netflix, rests on a similar premise. A human decision is rarely the true root cause of an incident, because complex systems have to be built to tolerate human mistakes. Naming the immediate trigger tells you what happened. It doesn't tell you why the system allowed it to happen in the first place. Etsy is often credited as an early adopter of this idea, with leadership deliberately shifting the internal conversation from who should be blamed to what could actually be learned.</p>
+
+    <h3>How ownership actually gets decided</h3>
+    <p>Deciding who's positioned to own a fix isn't about assigning fault. In practice, it comes down to a combination of things, documented patterns other teams have shared over time, a handful of clear-cut cases where a certain category of issue obviously belongs to a certain kind of team, and expertise built from having seen enough similar shapes of failure to recognize one quickly. None of that requires knowing who to blame. It only requires knowing what actually happened and where the real ability to fix it sits.</p>
+
+    <h3>The question that actually prevents recurrence</h3>
+    <p>The question that stops a bug from coming back isn't who caused it. It's what allowed it. That's the entire premise behind how I approach triage. The goal was never simply to close a ticket. It's to fix the system underneath the ticket, so the same failure doesn't have the opportunity to happen again in a different shape.</p>
+
+    <h3>A necessary complication</h3>
+    <p>It would be dishonest to present this as a clean either-or. Most root causes involve both a human element and a systemic one. A person made a decision, and a system made that decision easy or even likely to make. The point of systems thinking was never to erase the human piece of the story entirely. It's to stop treating that human piece as the end of the investigation rather than one input into a larger one.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="03-the-hypothesis-comes-before-the-log.html" class="post-nav-link"><span class="dir">Previous</span>← The Hypothesis Comes Before the Log</a>
+    <a href="05-severity-is-not-urgency.html" class="post-nav-link"><span class="dir">Next</span>Severity Is Not Urgency →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

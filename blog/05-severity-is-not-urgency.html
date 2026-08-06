@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Severity Is Not Urgency — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The difference between how bad and how urgent. Part 5 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 05</div>
+    <h1 class="post-title">Severity Is Not Urgency</h1>
+    <p class="post-sub">The difference between how bad and how urgent</p>
+  </div>
+
+  <div class="post-body">
+    <p>Severity and priority get used almost interchangeably in casual conversation, and that habit quietly does real damage to how work gets sequenced. They are measuring two different things. Severity measures how bad something is. Priority measures how fast it needs attention relative to everything else already competing for the same hours. Confusing the two is exactly how the wrong bugs jump the queue.</p>
+
+    <h3>What severity actually measures</h3>
+    <p>Severity is impact. How many people are affected, how central the broken functionality is to the product experience. It's worth being concrete about how counterintuitive this can get. Picture two bugs landing on the same day. One crashes a rarely visited settings screen for a small number of people. The other silently corrupts a file that every user touches, but nobody's noticed yet because the corruption hasn't surfaced as a visible symptom. The second bug is far more severe, even though it's currently making no noise at all. Noise level and actual impact are not the same measurement, and treating them as correlated is where misjudgment starts.</p>
+    <p>Atlassian's own public incident management guidance makes a similar point plainly, that high severity doesn't automatically mean something jumps to the top of the priority list, and high priority doesn't always mean a system is fully down. Both measurements matter, and the skill is recognizing when they align and when they don't.</p>
+
+    <h3>What priority actually measures</h3>
+    <p>Priority is timing, when something gets worked given everything else already in the queue. Severity, done well, should be close to objective. Look carefully at what broke and how far its effects reach, and reasonable people examining the same evidence should land on roughly the same answer.</p>
+    <p>Priority has more legitimate room for judgment, weighing competing demands against each other is inherently a judgment call. That flexibility is exactly where distortion creeps in. It becomes easy, without anyone intending it, to let who's asking quietly shape how urgent something feels, independent of what the actual impact analysis would show.</p>
+
+    <h3>Status is not evidence, but it isn't nothing either</h3>
+    <p>A bug affecting a small number of people can outrun a bug affecting thousands in the queue, simply by landing on the right desk. This isn't automatically a corrupt process. Sometimes someone with more visibility across the organization genuinely has seen something the rest of the queue hasn't yet. The actual failure mode isn't that their report gets attention. It's treating that attention as proof of severity rather than as a legitimate reason to go check.</p>
+    <p>The distinction matters because every high priority classification pulls real engineering time away from something else. That reallocation isn't free, and someone eventually has to be confident the tradeoff was actually worth it, not just the person who initially asked for it.</p>
+
+    <h3>The same discipline, aimed differently</h3>
+    <p>This is the Confidence Gate again, applied to a new question. Not do I understand what's happening, but do I actually know how much this matters, or am I simply reacting to how loudly it was asked. Severity and priority both deserve that same honest scrutiny. Neither one should be built from who happens to be asking.</p>
+    <p>Being precise about the distinction isn't bureaucratic overhead. It's a form of respect, for everyone else whose time is also competing for the same limited hours, and for the discipline of triage itself, which only stays trustworthy if its classifications hold up under a closer look regardless of who's watching.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="04-fixing-the-system-not-just-the-ticket.html" class="post-nav-link"><span class="dir">Previous</span>← Fixing the System, Not Just the Ticket</a>
+    <a href="06-closing-the-loop.html" class="post-nav-link"><span class="dir">Next</span>Closing the Loop →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

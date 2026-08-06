@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The Hypothesis Comes Before the Log — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The difference between searching a log and testing a theory. Part 3 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 03</div>
+    <h1 class="post-title">The Hypothesis Comes Before the Log</h1>
+    <p class="post-sub">The difference between searching a log and testing a theory</p>
+  </div>
+
+  <div class="post-body">
+    <p>There's a specific moment in triage where two very different approaches split apart, and from the outside they look almost identical. Both start with a reproduced issue. Both end with opening a log. The difference is what happens in between, and it changes everything about how long the rest of the process takes.</p>
+    <p>One approach opens the log and starts looking. The other forms a hypothesis first, then opens the log to test it. The first is searching. The second is running an experiment. Only one of them scales with experience.</p>
+
+    <h3>Why the instinct to search first feels natural</h3>
+    <p>Reproduction confirms an issue is real. The immediate pull afterward is to open the log and start reading, because it feels like the direct continuation of investigating. It isn't wrong exactly. It's just inefficient, because a log without a specific question behind it turns into scrolling until something looks alarming enough to explain the bug.</p>
+
+    <h3>What a hypothesis is actually built from</h3>
+    <p>A hypothesis isn't a guess dressed up in technical language. It's platform knowledge and pattern recognition doing real work before you've opened anything. Some of that knowledge is documented, patterns other teams have written down and shared. Most of it, especially with enough repetition, just lives in your head as an accumulated sense of what certain categories of failure tend to look like.</p>
+    <p>This is worth naming honestly. Nobody starts with strong hypotheses on their first week in a role. That instinct is earned, one bug at a time, through enough exposure to enough failure modes that patterns start to surface on their own.</p>
+    <p>Researcher Andreas Zeller formalized a version of this as scientific debugging, a cycle of forming a hypothesis, predicting what should be true if it holds, running an experiment, observing the result, and concluding whether the theory survived. What feels like instinct in an experienced engineer is often that exact cycle running fast enough to feel automatic.</p>
+
+    <h3>What a strong hypothesis actually does</h3>
+    <p>A sufficiently specific hypothesis can point directly at a log section and a rough timestamp before the file is even open. Instead of scrolling through a full session looking for something suspicious, you go straight to the part that matters.</p>
+    <p>The same discipline pairs well with reproduction itself. Watching a live feed of logs while reproducing an issue, then comparing that against the original bug report, gives you a second, independent confirmation that what you're seeing live and what the reporter experienced are actually the same failure.</p>
+
+    <h3>The trap of the loudest signal</h3>
+    <p>Without a hypothesis, attention naturally goes to whatever looks most alarming in a log file. Certain categories of error are simply more visible by design. Sometimes that visible entry really is the relevant one. Sometimes it's just the loudest thing in a file full of quieter, more relevant signals that never get looked at because nothing drew attention to them.</p>
+
+    <h3>When the hypothesis doesn't hold</h3>
+    <p>A log that doesn't confirm the hypothesis isn't a failure of the method. It's information. The right move is to go back, consider what might explain the mismatch, a restart, a gap in the captured data, an assumption that didn't hold, and form a new hypothesis rather than force the evidence to fit the first theory.</p>
+
+    <h3>Same Gate, different question</h3>
+    <p>This entire practice is the Confidence Gate from the first post in this series, just aimed at a more specific target. The Gate doesn't close once an issue has been reproduced. It just changes its question, from do I understand what's happening broadly, to do I know exactly what I should be looking for now.</p>
+    <p>The actual purpose behind all of it was never just closing a ticket quickly. It's figuring out what went wrong, how it went wrong, and who's genuinely responsible for fixing it, which is a different and more durable outcome than simply moving fast.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="02-logs-confirm-they-dont-explain.html" class="post-nav-link"><span class="dir">Previous</span>← Logs Confirm, They Don't Explain</a>
+    <a href="04-fixing-the-system-not-just-the-ticket.html" class="post-nav-link"><span class="dir">Next</span>Fixing the System, Not Just the Ticket →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>

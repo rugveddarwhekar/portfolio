@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Closing the Loop — Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why the work isn't finished when the ticket leaves your queue. Part 6 of The Anatomy of Technical Triage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#writing">All Posts</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#case-studies">Case Studies</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <div class="post-hero">
+    <div class="post-eyebrow">The Anatomy of Technical Triage · Part 06</div>
+    <h1 class="post-title">Closing the Loop</h1>
+    <p class="post-sub">Why the work isn't finished when the ticket leaves your queue</p>
+  </div>
+
+  <div class="post-body">
+    <p>There's a moment in every triage workflow that feels like an ending and isn't. The ticket gets reassigned, the queue count drops by one, and the natural sense is that the work is done. The bug hasn't left your responsibility just because it left your queue.</p>
+
+    <h3>A name for the failure mode</h3>
+    <p>There's a recognized term in software development for what happens when a handoff isn't followed by any further involvement, the developers finish their piece and hand it downstream, assuming the next team will catch whatever needs catching. In the broader DevOps world this same pattern is sometimes called the wall of confusion, work passed across a boundary with no shared visibility into what happens on the other side. Sometimes the handoff works fine. Sometimes it sits, stalls, or gets lost, and nobody notices the difference unless someone is deliberately watching for it.</p>
+
+    <h3>A cadence, not a policy</h3>
+    <p>The practice that closes this gap doesn't need to be heavy. A rough rhythm works, checking back if there's been no visible movement after a week or two, escalating more directly if something has been sitting closer to a month without progress. The intent isn't oversight of another team's work. It isn't my responsibility to push anyone or manage how they prioritize their own queue. The only goal is preventing something from going quietly stale simply because nobody happened to be looking.</p>
+
+    <h3>What following up actually reveals</h3>
+    <p>Beyond preventing stagnation, following up produces real information about your own judgment. Did the fix land in the place you originally sent it, or did it have to move again before someone actually took ownership of it. Did the issue ever come back to you at all, which is usually a signal that the original classification wasn't quite right in the first place.</p>
+    <p>Both of these are diagnostic. They tell you something about the accuracy of your own routing decisions over time, not just about the individual bug in question. A team, or an individual triage engineer, that never learns whether their calls held up can't meaningfully improve the quality of future calls. Following up is what actually closes that feedback loop.</p>
+
+    <h3>The closing idea</h3>
+    <p>Closing a ticket and finishing the work are not the same moment. That distinction is worth holding onto, because a queue that measures itself purely on tickets closed will always be able to look efficient while quietly leaving real problems unresolved underneath the surface.</p>
+
+    <h3>Tying the series together</h3>
+    <p>This series started with a simple filter, the Confidence Gate, do I actually understand what's happening, or am I filling gaps with assumptions. Every post since has been the same underlying question, aimed at a different stage of a bug's life. Reproduction tested that confidence against reality instead of letting it rest on an assumption. Hypothesis forming aimed the same discipline at a log before it was even opened. Root cause thinking asked what allowed a failure rather than settling for who to attach it to. Severity and priority applied the same honesty to questions of impact and urgency. And staying involved after handoff extends that discipline past the moment most people consider triage finished.</p>
+    <p>Making the right call at each of these stages matters. Staying close enough afterward to actually find out whether it was right matters just as much, and it's the piece of triage work that's easiest to skip and most valuable not to.</p>
+  </div>
+
+  <div class="post-nav-footer">
+    <a href="05-severity-is-not-urgency.html" class="post-nav-link"><span class="dir">Previous</span>← Severity Is Not Urgency</a>
+    <a href="../index.html#writing" class="back-link">Back to all posts →</a>
+  </div>
+</div>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+</script>
+</body>
+</html>
