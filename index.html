@@ -45,6 +45,7 @@
         aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
       <div class="nav-links" id="navLinks">
         <a href="#featured-case">Work</a>
+        <a href="#how-i-work">Triage process</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#writing">Writing</a>
@@ -62,7 +63,7 @@
           worked across Android, ChromeOS, and generative AI—finding root causes, giving engineering a clean path to a
           fix, and keeping customers informed along the way.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#featured-case">See how I investigate</a>
+          <a class="button button-primary" href="#how-i-work">See my triage process</a>
           <a class="button button-secondary" href="Technical_Support_Engineer_CV___Rugved_Darwhekar.pdf" download>Download résumé</a>
         </div>
         <div class="hero-links" aria-label="External profiles">
@@ -73,7 +74,7 @@
       </div>
 
       <aside class="signal-brief" aria-label="Investigation approach">
-        <p class="signal-title">The investigation loop</p>
+        <p class="signal-title">Investigation at a glance</p>
         <ol>
           <li><span class="signal-node">1</span><div><strong>Clarify the report</strong><small>Separate the observed symptom from the assumed cause.</small></div></li>
           <li><span class="signal-node">2</span><div><strong>Reproduce the failure</strong><small>Match the build, state, flags, and environment.</small></div></li>
@@ -112,6 +113,84 @@
         </dl>
       </article>
       <p class="confidentiality">Details are generalized to protect confidential information. The investigation structure and outcome are real.</p>
+    </section>
+
+    <section class="section triage" id="how-i-work" aria-labelledby="triage-title">
+      <div class="shell triage-layout">
+        <div>
+          <p class="section-kicker">How I work</p>
+          <h2 id="triage-title">The investigation loop</h2>
+          <p class="triage-intro">Open any step to see how I take an issue from first report to resolution.</p>
+        </div>
+        <ol class="triage-steps" role="list">
+          <li>
+            <details name="triage-step" open>
+              <summary><span class="triage-number" aria-hidden="true">01</span>Report comes in</summary>
+              <p>A ticket lands with a symptom, not a cause: a crash, a missing sync, a feature that silently fails for one account type. The first job is separating what the customer observed from what they assume happened.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">02</span>Check for duplicates</summary>
+              <p>Search open and resolved tickets for the same symptom before doing anything else. If it's already been triaged, the fastest fix is linking to the existing root cause instead of starting over.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">03</span>Reproduce</summary>
+              <p>Reproduce on a controlled build before touching anything else. If it can't be reproduced, the investigation stays speculative, so I build a minimal repro first, even a throwaway sample app.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">04</span>Collect evidence</summary>
+              <p>Pull logcat, ADB output, and bugreports around the exact failure window. Evidence beats description every time. A stack trace narrows a long investigation down to minutes.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">05</span>Identify subsystem</summary>
+              <p>Map the symptom to the subsystem: platform service, third-party integration, data sync layer, or client app. Getting this wrong wastes an engineering team's week.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">06</span>Narrow ownership</summary>
+              <p>Bisect across builds or feature flags to isolate the exact commit or config that introduced the regression, so the right owner gets looped in on the first pass, not the third.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">07</span>Validate hypothesis</summary>
+              <p>Test the working theory against the evidence before presenting it. A hypothesis that survives being challenged quietly is worth more than one that falls apart in front of engineering.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">08</span>Hand off to engineering</summary>
+              <p>Hand off a fully reproducible case with logs, a suspected root cause, and customer impact, not a forwarded ticket. Engineering time is expensive. Spend it on the fix, not the diagnosis.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">09</span>Validate the fix</summary>
+              <p>Confirm the fix against the original repro and the customer's environment before closing anything. A fix that works in staging but not in the field just reopens the ticket later.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">10</span>Document it</summary>
+              <p>Write the playbook entry while the details are fresh: symptom, root cause, fix, and how to recognize it faster next time. This is what turns one investigation into institutional memory.</p>
+            </details>
+          </li>
+          <li>
+            <details name="triage-step">
+              <summary><span class="triage-number" aria-hidden="true">11</span>Close the loop</summary>
+              <p>Ask what changed so this doesn't recur: a new automated check, an escalation template, a rule added to the routing classifier. Closing the loop is the difference between triage and engineering.</p>
+            </details>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="section section-muted" id="experience">

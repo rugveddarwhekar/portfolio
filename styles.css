@@ -27,7 +27,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header, body > nav.nav { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--rule); background: var(--white); }
 .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .brand { font-weight: 700; text-decoration: none; letter-spacing: -.035em; }
-.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); }
 .nav-links a { color: var(--ink-soft); font-size: 14px; font-weight: 550; text-decoration: none; }
 .nav-links a:hover { color: var(--accent); }
 .nav-links .nav-contact, .nav-cta { padding: 9px 16px; border: 1px solid var(--rule); border-radius: 100px; color: var(--ink); }
@@ -95,6 +95,41 @@ body > nav.nav { display: block; min-height: 72px; }
 .case-evidence dt { color: var(--accent-deep); font-size: 13px; font-weight: 650; }
 .case-evidence dd { margin: 7px 0 0; color: var(--ink); font-size: 14px; }
 .confidentiality { margin: 15px 0 0; color: var(--slate); font-size: 12px; }
+
+.triage { padding-top: 0; }
+.triage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 6vw, 80px);
+}
+.triage-intro { max-width: 34ch; margin: 18px 0 0; color: var(--ink-soft); }
+.triage-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.triage-steps li { border-bottom: 1px solid var(--rule); }
+.triage-steps details[open] { background: var(--paper); }
+.triage-steps summary {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+.triage-steps summary::-webkit-details-marker { display: none; }
+.triage-steps summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  align-self: center;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-2px) rotate(45deg);
+}
+.triage-steps details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.triage-steps summary:hover, .triage-number { color: var(--accent); }
+.triage-number { font-size: 13px; font-variant-numeric: tabular-nums; }
+.triage-steps details > p { max-width: 65ch; margin: 0; padding: 0 20px 18px 48px; color: var(--ink-soft); }
 
 .career { border-top: 1px solid var(--rule); }
 .career-item { display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 64px; padding-block: 42px; border-bottom: 1px solid var(--rule); }
@@ -167,7 +202,7 @@ body > nav.nav { display: block; min-height: 72px; }
   .hero h1 { text-wrap: unset; }
   .hero-break { display: none; }
   .proof-grid { grid-template-columns: repeat(2,1fr); }
-  .case-feature, .section-heading-row, .contact-inner { grid-template-columns: 1fr; }
+  .case-feature, .section-heading-row, .contact-inner, .triage-layout { grid-template-columns: 1fr; }
   .section-heading-row, .contact-inner { gap: 26px; }
   .section-heading-row > p { max-width: 600px; }
   .writing-columns { gap: 44px; }
@@ -189,6 +224,7 @@ body > nav.nav { display: block; min-height: 72px; }
   .hero h1 { font-size: clamp(43px,13vw,62px); }
   .hero-intro { font-size: 17px; }
   .section { padding-block: 82px; }
+  .triage { padding-top: 0; }
   .section h2 { font-size: clamp(35px,10vw,48px); }
   .case-story { padding: 30px 24px; }
   .career-item { grid-template-columns: 1fr; gap: 22px; }
