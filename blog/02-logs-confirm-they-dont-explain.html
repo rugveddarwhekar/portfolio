@@ -7,15 +7,16 @@
 <meta name="description" content="Why an accurate log can still send you to the wrong team. Part 2 of The Anatomy of Technical Triage." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#article">Skip to article</a>
 
-<nav class="nav">
+<nav class="nav" aria-label="Article navigation">
   <div class="nav-in">
     <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="../index.html#writing">All Posts</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
@@ -26,7 +27,7 @@
   </div>
 </nav>
 
-<div class="post-wrap">
+<main class="post-wrap" id="article">
   <div class="post-hero">
     <div class="post-eyebrow">The Anatomy of Technical Triage · Part 02</div>
     <h1 class="post-title">Logs Confirm, They Don't Explain</h1>
@@ -58,12 +59,8 @@
     <a href="01-the-confidence-gate.html" class="post-nav-link"><span class="dir">Previous</span>← The Confidence Gate</a>
     <a href="03-the-hypothesis-comes-before-the-log.html" class="post-nav-link"><span class="dir">Next</span>The Hypothesis Comes Before the Log →</a>
   </div>
-</div>
+</main>
 
-<script>
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-</script>
+<script src="../site.js"></script>
 </body>
 </html>
