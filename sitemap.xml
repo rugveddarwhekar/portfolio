@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rugvedd.com/</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/01-multi-window-launch-regression.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/02-thermal-battery-regression.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/03-face-auth-repro.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/04-sdk-migration-blocker.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/01-the-confidence-gate.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/02-logs-confirm-they-dont-explain.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/03-the-hypothesis-comes-before-the-log.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/04-fixing-the-system-not-just-the-ticket.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/05-severity-is-not-urgency.html</loc></url>
+  <url><loc>https://rugvedd.com/blog/06-closing-the-loop.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/05-taskbar-regression.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/06-bluetooth-audio-routing.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/07-api-upload-contract.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/08-sdk-schema-mismatch.html</loc></url>
+  <url><loc>https://rugvedd.com/case-studies/09-context-caching-architecture.html</loc></url>
+</urlset>

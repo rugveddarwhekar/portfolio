@@ -22,3 +22,24 @@ if (navToggle && navLinks) {
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+function openLinkedDisclosure() {
+  const disclosure = document.getElementById(window.location.hash.slice(1));
+  if (disclosure?.matches('details[name="triage-step"], details#decision-tree') && !disclosure.open) {
+    disclosure.open = true;
+    disclosure.scrollIntoView({ behavior: 'instant' });
+  }
+}
+
+window.addEventListener('hashchange', openLinkedDisclosure);
+openLinkedDisclosure();
+
+document.querySelector('.phase-map')?.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const step = document.getElementById(link.hash.slice(1));
+  if (!step) return;
+  step.open = true;
+  requestAnimationFrame(() => step.querySelector('summary').focus({ preventScroll: true }));
+});

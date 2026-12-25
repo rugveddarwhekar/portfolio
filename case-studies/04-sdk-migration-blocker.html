@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>SDK Migration Blocker Resolved for External Developers — Rugved Darwhekar</title>
+<title>The SDK migration that broke working integrations | Rugved Darwhekar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="A silent SDK migration gap blocking external developers across three languages, closed with canonical tooling and documentation." />
+<meta name="description" content="What Python, Java, and Go reports had in common." />
+<link rel="canonical" href="https://rugvedd.com/case-studies/04-sdk-migration-blocker.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The SDK migration that broke working integrations" />
+<meta property="og:description" content="What Python, Java, and Go reports had in common." />
+<meta property="og:url" content="https://rugvedd.com/case-studies/04-sdk-migration-blocker.html" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +23,7 @@
     <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="../index.html#case-studies">All Escalations</a></li>
+      <li><a href="../index.html#case-studies">All investigations</a></li>
       <li><a href="../index.html#field-notes">Field Notes</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
@@ -28,39 +33,49 @@
 </nav>
 
 <main class="post-wrap" id="article">
-  <div class="post-hero">
-    <div class="post-eyebrow">SDK migration · Developer-facing</div>
-    <h1 class="post-title">SDK migration blocker resolved for external developers</h1>
-    <p class="post-sub">Details below are generalized to protect confidential information. Structure and outcomes reflect a real investigation.</p>
-  </div>
+  <article>
+    <header class="post-hero">
+      <div class="post-eyebrow">Developer experience · API integration · SDK migration · 1 min read</div>
+      <h1 class="post-title">The SDK migration that broke working integrations</h1>
+      <p class="post-sub">What Python, Java, and Go reports had in common.</p>
+      <p class="confidentiality">Technical details have been generalized to protect confidential information. The investigation methodology and outcomes reflect real work.</p>
+    </header>
+    <div class="post-body">
+      <h2>Situation</h2>
+      <p>Python, Java, and Go developers were upgrading to a newer SDK and model version when integrations that had worked before started failing. I needed to find out whether I was looking at three SDK problems or one migration step that all three had in common.</p>
 
-  <div class="post-body">
-    <h3>Situation</h3>
-    <p>Multiple external developers across Python, Java, and Go integrations were blocked migrating to an updated SDK/model version.</p>
+      <h2>Investigation</h2>
+      <p>I compared what changed between working and failing integrations. The SDKs expressed the same platform requirement differently, so I separated what the platform needed from the syntax developers used to get there.</p>
 
-    <h3>Investigation</h3>
-    <p>Audited failure reports across the three languages to separate a shared root cause from language-specific noise.</p>
+      <h2>Root cause</h2>
+      <p>The updated version required a migration step the existing guidance didn't cover. Old integrations could look reasonable and still fail because they never made that change.</p>
 
-    <h3>Root cause</h3>
-    <p>An undocumented migration step for the new model version, silently breaking existing integrations.</p>
+      <h2>Engineering collaboration</h2>
+      <p>I wrote reference integrations and migration guidance, then raised the gap with the people responsible for the platform and its documentation.</p>
 
-    <h3>Engineering collaboration</h3>
-    <p>Authored canonical migration tooling and documentation, closing a gap engineering didn't have bandwidth to prioritize.</p>
+      <h2>Validation</h2>
+      <p>We checked the updated approach against previously affected scenarios before distributing the guidance more broadly. The test was whether it unblocked the original migration.</p>
 
-    <h3>Validation</h3>
-    <p>Validated the fix with a sample of previously blocked developers before publishing broadly.</p>
+      <h2>Communication</h2>
+      <p>I explained what had changed and showed the required step in a working example wherever possible.</p>
 
-    <h3>Communication</h3>
-    <p>Published guidance proactively so future developers wouldn't hit the same wall.</p>
+      <h2>Lesson learned</h2>
+      <p>Once the same requirement had blocked developers in three languages, an answer in one ticket was only going to go so far. The reference integrations gave the next developer a working place to start.</p>
+    </div>
+  </article>
 
-    <h3>Lesson learned</h3>
-    <p>A support-authored migration script scaled a fix that engineering did not have time to own end to end.</p>
-  </div>
-
-  <div class="post-nav-footer">
-    <a href="03-face-auth-repro.html" class="post-nav-link"><span class="dir">Previous</span>← Face-Auth Repro</a>
-    <a href="../index.html#case-studies" class="back-link">Back to all escalations →</a>
-  </div>
+  <aside class="related-reading" aria-label="Related thinking">
+    <h2>Related thinking</h2>
+    <ul>
+      <li><a href="../index.html#triage-step-08">Hand off to engineering</a></li>
+      <li><a href="../index.html#triage-step-10">Document it</a></li>
+      <li><a href="../blog/04-fixing-the-system-not-just-the-ticket.html">Fixing the System, Not Just the Ticket</a></li>
+    </ul>
+  </aside>
+  <nav class="post-nav-footer" aria-label="Investigation navigation">
+    <a href="03-face-auth-repro.html" class="post-nav-link"><span class="dir">Previous investigation</span>A biometric failure that needed its own application</a>
+    <a href="05-taskbar-regression.html" class="post-nav-link"><span class="dir">Next investigation</span>The missing taskbar: when the evidence disproved my first hypothesis</a>
+  </nav>
 </main>
 
 <script src="../site.js"></script>

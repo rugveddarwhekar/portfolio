@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Face-Auth Failure Isolated With a Custom Repro App — Rugved Darwhekar</title>
+<title>A biometric failure that needed its own application | Rugved Darwhekar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="A biometric authentication failure engineering couldn't reproduce from the ticket, solved by building a custom Android sample app." />
+<meta name="description" content="The small Android app that gave engineering a repeatable test." />
+<link rel="canonical" href="https://rugvedd.com/case-studies/03-face-auth-repro.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="A biometric failure that needed its own application" />
+<meta property="og:description" content="The small Android app that gave engineering a repeatable test." />
+<meta property="og:url" content="https://rugvedd.com/case-studies/03-face-auth-repro.html" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +23,7 @@
     <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="../index.html#case-studies">All Escalations</a></li>
+      <li><a href="../index.html#case-studies">All investigations</a></li>
       <li><a href="../index.html#field-notes">Field Notes</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
@@ -28,39 +33,49 @@
 </nav>
 
 <main class="post-wrap" id="article">
-  <div class="post-hero">
-    <div class="post-eyebrow">Biometric auth · Unreproducible from ticket</div>
-    <h1 class="post-title">Face-auth failure isolated with a custom repro app</h1>
-    <p class="post-sub">Details below are generalized to protect confidential information. Structure and outcomes reflect a real investigation.</p>
-  </div>
+  <article>
+    <header class="post-hero">
+      <div class="post-eyebrow">Biometric authentication · Minimal reproduction · Application development · 1 min read</div>
+      <h1 class="post-title">A biometric failure that needed its own application</h1>
+      <p class="post-sub">The small Android app that gave engineering a repeatable test.</p>
+      <p class="confidentiality">Technical details have been generalized to protect confidential information. The investigation methodology and outcomes reflect real work.</p>
+    </header>
+    <div class="post-body">
+      <h2>Situation</h2>
+      <p>Engineering couldn't reproduce a biometric authentication failure from the report alone. The result depended on a sequence of interactions and device state. The full app brought along enough other variables to make each attempt hard to interpret.</p>
 
-  <div class="post-body">
-    <h3>Situation</h3>
-    <p>A biometric authentication failure was reported that engineering could not reproduce from the ticket description alone.</p>
+      <h2>Investigation</h2>
+      <p>I wrote a small Android app that kept the authentication call and the interaction sequence. That gave me a way to remove unrelated app behavior and run the same sequence under different device conditions.</p>
 
-    <h3>Investigation</h3>
-    <p>Wrote a custom Android sample app to isolate the exact interaction sequence rather than relying on the customer's account for every test.</p>
+      <h2>Root cause</h2>
+      <p>The smaller app exposed a timing-dependent failure in the authentication flow under a particular device state. The failure was narrow enough that a general authentication test could pass without ever hitting it.</p>
 
-    <h3>Root cause</h3>
-    <p>Identified a narrow timing condition in the auth flow that only surfaced under specific device state.</p>
+      <h2>Engineering collaboration</h2>
+      <p>I handed engineering the app, the sequence, and the device conditions. They could run the same test I had run instead of reconstructing the customer’s application.</p>
 
-    <h3>Engineering collaboration</h3>
-    <p>Handed engineering a fully reproducible test case instead of a description, enabling an immediate patch.</p>
+      <h2>Validation</h2>
+      <p>The same app was used to check the corrective change under the affected conditions. It gave us a way to test for the original failure after the fix.</p>
 
-    <h3>Validation</h3>
-    <p>Confirmed the patch against the repro app across the affected device set before closing the loop.</p>
+      <h2>Communication</h2>
+      <p>I told stakeholders what we could now reproduce, which conditions mattered, and how we would check the fix.</p>
 
-    <h3>Communication</h3>
-    <p>Kept customer and internal stakeholders updated with concrete reproduction steps instead of an open-ended "investigating" status.</p>
+      <h2>Lesson learned</h2>
+      <p>I built the app to answer one question. It ended up doing three jobs: isolating the failure, making the handoff repeatable, and giving engineering a test for the fix.</p>
+    </div>
+  </article>
 
-    <h3>Lesson learned</h3>
-    <p>A minimal repro is usually faster to build than to keep arguing about. Once it exists, everyone agrees on the facts.</p>
-  </div>
-
-  <div class="post-nav-footer">
-    <a href="02-thermal-battery-regression.html" class="post-nav-link"><span class="dir">Previous</span>← Thermal/Battery Regression</a>
-    <a href="04-sdk-migration-blocker.html" class="post-nav-link"><span class="dir">Next</span>SDK Migration Blocker →</a>
-  </div>
+  <aside class="related-reading" aria-label="Related thinking">
+    <h2>Related thinking</h2>
+    <ul>
+      <li><a href="../index.html#triage-step-03">Reproduce</a></li>
+      <li><a href="../index.html#triage-step-08">Hand off to engineering</a></li>
+      <li><a href="../blog/01-the-confidence-gate.html">The Confidence Gate</a></li>
+    </ul>
+  </aside>
+  <nav class="post-nav-footer" aria-label="Investigation navigation">
+    <a href="02-thermal-battery-regression.html" class="post-nav-link"><span class="dir">Previous investigation</span>When battery drain becomes a release risk</a>
+    <a href="04-sdk-migration-blocker.html" class="post-nav-link"><span class="dir">Next investigation</span>The SDK migration that broke working integrations</a>
+  </nav>
 </main>
 
 <script src="../site.js"></script>

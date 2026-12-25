@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>When the API and SDK disagree | Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The API returned data the SDK couldn’t turn into an object." />
+<link rel="canonical" href="https://rugvedd.com/case-studies/08-sdk-schema-mismatch.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="When the API and SDK disagree" />
+<meta property="og:description" content="The API returned data the SDK couldn’t turn into an object." />
+<meta property="og:url" content="https://rugvedd.com/case-studies/08-sdk-schema-mismatch.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<nav class="nav" aria-label="Article navigation">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#case-studies">All investigations</a></li>
+      <li><a href="../index.html#field-notes">Field Notes</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main class="post-wrap" id="article">
+  <article>
+    <header class="post-hero">
+      <div class="post-eyebrow">SDK debugging · JSON serialization · API compatibility · 2 min read</div>
+      <h1 class="post-title">When the API and SDK disagree</h1>
+      <p class="post-sub">The API returned data the SDK couldn’t turn into an object.</p>
+      <p class="confidentiality">Technical details have been generalized to protect confidential information. The investigation methodology and outcomes reflect real work.</p>
+    </header>
+    <div class="post-body">
+      <h2>Situation</h2>
+      <p>A developer's Python SDK threw a validation error when it read API responses containing citation metadata. The service had responded. The client still couldn't turn that response into an object.</p>
+
+      <h2>Investigation</h2>
+      <p>I inspected the raw JSON and compared it to the SDK model. The citation data was present under a different field name. As an illustrative example, the service might return <code>sourceReferences</code> while the client expects <code>references</code>.</p>
+
+      <figure class="case-diagram">
+        <figcaption><strong>SDK response path</strong><p>The service response reached the client. Validation stopped the SDK from constructing the application object.</p></figcaption>
+        <ol>
+          <li>API response</li>
+          <li>JSON payload</li>
+          <li class="diagram-highlight">SDK validation</li>
+          <li>Application object</li>
+        </ol>
+      </figure>
+
+      <h2>Root cause</h2>
+      <p>The response crossed the network successfully. It failed inside the SDK, where the validator expected a different name for the metadata field.</p>
+
+      <h2>Engineering collaboration</h2>
+      <p>I put together a small Python normalization workaround for that specific field and reported the contract mismatch to engineering. The targeted workaround let the client keep its other validation checks.</p>
+
+      <h2>Validation</h2>
+      <p>The check used the affected response shape. The question was whether the SDK could read the citation metadata after normalization while still rejecting unrelated invalid input.</p>
+
+      <h2>Communication</h2>
+      <p>I showed the developer the difference between what the service returned and what the SDK could parse. That explained why changing the original request wasn't the place to start.</p>
+
+      <h2>Lesson learned</h2>
+      <p>An SDK error can happen well after the request succeeds. Looking at the raw response told me whether to keep debugging the call or move on to the client that reads it.</p>
+    </div>
+  </article>
+
+  <aside class="related-reading" aria-label="Related thinking">
+    <h2>Related thinking</h2>
+    <ul>
+      <li><a href="../index.html#triage-step-04">Collect evidence</a></li>
+      <li><a href="../index.html#triage-step-05">Identify subsystem</a></li>
+      <li><a href="../index.html#triage-step-07">Validate hypothesis</a></li>
+      <li><a href="../blog/01-the-confidence-gate.html">The Confidence Gate</a></li>
+    </ul>
+  </aside>
+  <nav class="post-nav-footer" aria-label="Investigation navigation">
+    <a href="07-api-upload-contract.html" class="post-nav-link"><span class="dir">Previous investigation</span>The upload that succeeded until it didn't</a>
+    <a href="09-context-caching-architecture.html" class="post-nav-link"><span class="dir">Next investigation</span>The cache that never hit</a>
+  </nav>
+</main>
+
+<script src="../site.js"></script>
+</body>
+</html>

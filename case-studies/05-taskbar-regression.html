@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The missing taskbar: when the evidence disproved my first hypothesis | Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="My first theory was a flag. Changing it didn’t bring the taskbar back." />
+<link rel="canonical" href="https://rugvedd.com/case-studies/05-taskbar-regression.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The missing taskbar: when the evidence disproved my first hypothesis" />
+<meta property="og:description" content="My first theory was a flag. Changing it didn’t bring the taskbar back." />
+<meta property="og:url" content="https://rugvedd.com/case-studies/05-taskbar-regression.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<nav class="nav" aria-label="Article navigation">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#case-studies">All investigations</a></li>
+      <li><a href="../index.html#field-notes">Field Notes</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main class="post-wrap" id="article">
+  <article>
+    <header class="post-hero">
+      <div class="post-eyebrow">Operating systems · Build bisection · Hypothesis validation · 2 min read</div>
+      <h1 class="post-title">The missing taskbar: when the evidence disproved my first hypothesis</h1>
+      <p class="post-sub">My first theory was a flag. Changing it didn’t bring the taskbar back.</p>
+      <p class="confidentiality">Technical details have been generalized to protect confidential information. The investigation methodology and outcomes reflect real work.</p>
+    </header>
+    <div class="post-body">
+      <h2>Situation</h2>
+      <p>An Android device woke when its lid reopened, but its taskbar didn't come back. I reproduced that physical close-and-open sequence on hardware. Restarting an app wouldn't have exercised the same wake path.</p>
+
+      <h2>Investigation</h2>
+      <p>I started with a feature flag hypothesis because it was quick to test and fit the display behavior. The taskbar still disappeared with the relevant flags changed. I switched to build bisection, repeating the lid test on intermediate builds to narrow the gap between the last working build and the first failing one.</p>
+
+      <figure class="case-diagram">
+        <figcaption><strong>Illustrative build bisection</strong><p>A failing midpoint moves the upper boundary to Build M. The next test uses the range between A and M.</p></figcaption>
+        <ol>
+          <li>Build A works</li>
+          <li class="diagram-highlight">Build M fails</li>
+          <li>Build Z fails</li>
+        </ol>
+      </figure>
+
+      <h2>Root cause</h2>
+      <p>The regression traced back to a source change in display-state handling. Under the affected wake sequence, the taskbar's expected rendering state wasn't restored.</p>
+
+      <h2>Engineering collaboration</h2>
+      <p>I gave the window management owners the physical reproduction, the affected builds, and the isolated change. They could start at the display transition that failed.</p>
+
+      <h2>Validation</h2>
+      <p>The same lid sequence and the working and failing builds gave engineering a baseline for checking the correction. The taskbar was restored following the engineering resolution.</p>
+
+      <h2>Communication</h2>
+      <p>I included the failed flag experiment in the handoff. It explained why I changed direction and saved the next person from starting with the same theory.</p>
+
+      <h2>Lesson learned</h2>
+      <p>The flag test was worth doing because it was cheap and could rule something out. Once it did, the right move was to stop defending that theory and spend the time flashing builds.</p>
+    </div>
+  </article>
+
+  <aside class="related-reading" aria-label="Related thinking">
+    <h2>Related thinking</h2>
+    <ul>
+      <li><a href="../index.html#triage-step-06">Narrow ownership</a></li>
+      <li><a href="../index.html#triage-step-07">Validate hypothesis</a></li>
+      <li><a href="../blog/03-the-hypothesis-comes-before-the-log.html">The Hypothesis Comes Before the Log</a></li>
+    </ul>
+  </aside>
+  <nav class="post-nav-footer" aria-label="Investigation navigation">
+    <a href="04-sdk-migration-blocker.html" class="post-nav-link"><span class="dir">Previous investigation</span>The SDK migration that broke working integrations</a>
+    <a href="06-bluetooth-audio-routing.html" class="post-nav-link"><span class="dir">Next investigation</span>Connected, but not recording: finding the failure behind a Bluetooth symptom</a>
+  </nav>
+</main>
+
+<script src="../site.js"></script>
+</body>
+</html>

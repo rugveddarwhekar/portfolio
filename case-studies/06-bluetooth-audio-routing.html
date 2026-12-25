@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Connected, but not recording: finding the failure behind a Bluetooth symptom | Rugved Darwhekar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Pairing worked. I followed the signal to see why the microphone didn’t." />
+<link rel="canonical" href="https://rugvedd.com/case-studies/06-bluetooth-audio-routing.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Connected, but not recording: finding the failure behind a Bluetooth symptom" />
+<meta property="og:description" content="Pairing worked. I followed the signal to see why the microphone didn’t." />
+<meta property="og:url" content="https://rugvedd.com/case-studies/06-bluetooth-audio-routing.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<nav class="nav" aria-label="Article navigation">
+  <div class="nav-in">
+    <a href="../index.html" class="nav-name">Rugved Darwhekar</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#case-studies">All investigations</a></li>
+      <li><a href="../index.html#field-notes">Field Notes</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main class="post-wrap" id="article">
+  <article>
+    <header class="post-hero">
+      <div class="post-eyebrow">Connectivity · Audio framework · Subsystem ownership · 2 min read</div>
+      <h1 class="post-title">Connected, but not recording: finding the failure behind a Bluetooth symptom</h1>
+      <p class="post-sub">Pairing worked. I followed the signal to see why the microphone didn’t.</p>
+      <p class="confidentiality">Technical details have been generalized to protect confidential information. The investigation methodology and outcomes reflect real work.</p>
+    </header>
+    <div class="post-body">
+      <h2>Situation</h2>
+      <p>Bluetooth earphones connected to an Android device, but their microphone didn't show up in the recording workflow. A connected device and a working input path are two separate checks.</p>
+
+      <h2>Investigation</h2>
+      <p>I reproduced the issue with comparable earphones and collected live system diagnostics and Bluetooth Host Controller Interface traces. The connection and handshake held while I attempted to record. I followed the input through the audio profile and checked where the system stopped exposing it to the app.</p>
+
+      <figure class="case-diagram">
+        <figcaption><strong>Audio signal path</strong><p>The wireless connection held. The input stopped reaching the application at the system audio policy boundary.</p></figcaption>
+        <ol>
+          <li>Microphone</li>
+          <li>Bluetooth connection</li>
+          <li>Audio profile</li>
+          <li class="diagram-highlight">System audio policy</li>
+          <li>Recording app</li>
+        </ol>
+      </figure>
+
+      <h2>Root cause</h2>
+      <p>The failure was in the operating system's audio routing behavior. The peripheral stayed connected, but the audio policy didn't make its microphone input available to the recording application.</p>
+
+      <h2>Engineering collaboration</h2>
+      <p>I sent the audio framework owners the recording reproduction and the evidence that the Bluetooth connection was stable. That gave them a concrete boundary to investigate.</p>
+
+      <h2>Validation</h2>
+      <p>The acceptance test was whether the app could record from the connected microphone under the original conditions. Pairing alone would have passed before anything was fixed.</p>
+
+      <h2>Communication</h2>
+      <p>I explained which part of the path worked and where the input went missing. That was the reason to route the issue to the audio team.</p>
+
+      <h2>Lesson learned</h2>
+      <p>The report named the piece the user could see: Bluetooth earphones. Following the signal past the connection was what told me who could fix it.</p>
+    </div>
+  </article>
+
+  <aside class="related-reading" aria-label="Related thinking">
+    <h2>Related thinking</h2>
+    <ul>
+      <li><a href="../index.html#triage-step-04">Collect evidence</a></li>
+      <li><a href="../index.html#triage-step-05">Identify subsystem</a></li>
+      <li><a href="../index.html#triage-step-06">Narrow ownership</a></li>
+      <li><a href="../blog/02-logs-confirm-they-dont-explain.html">Logs Confirm, They Don't Explain</a></li>
+    </ul>
+  </aside>
+  <nav class="post-nav-footer" aria-label="Investigation navigation">
+    <a href="05-taskbar-regression.html" class="post-nav-link"><span class="dir">Previous investigation</span>The missing taskbar: when the evidence disproved my first hypothesis</a>
+    <a href="07-api-upload-contract.html" class="post-nav-link"><span class="dir">Next investigation</span>The upload that succeeded until it didn't</a>
+  </nav>
+</main>
+
+<script src="../site.js"></script>
+</body>
+</html>
